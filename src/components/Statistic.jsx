@@ -20,7 +20,7 @@ const stats = [
   {
     icon: <FaCertificate className="text-3xl text-yellow-500" />,
     label: "Sertifikat",
-    value: "12",
+    value: "16",
   },
 ];
 
