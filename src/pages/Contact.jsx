@@ -7,6 +7,7 @@ import Loader from '../components/Loader';
 import Fox from '../models/Fox'
 import useAlert from '../hooks/useAlert'
 import Alert from '../components/Alert';
+import SocialLinks from '../components/SocialLinks';
 
 const Contact = () => {
   const formRef = useRef(null);
@@ -50,7 +51,7 @@ const Contact = () => {
       setIsLoading(false);
       setcurrentAnimation('idle')
       console.log(error);
-      showAlert({ show: true, text: 'I didnt receive your message', type: 'danger' })
+      showAlert({ show: true, text: 'Your message could not be sent. Please try again.', type: 'danger' })
     })
   }
 
@@ -63,9 +64,12 @@ const Contact = () => {
 
       <div className="flex-1 min-w-[50%] flex-col">
         <h1 className="head-text">Get in Touch</h1>
+        <div className="mt-5">
+          <SocialLinks />
+        </div>
 
         <form 
-        className="w-full flex flex-col gap-7 mt-14"
+        className="w-full flex flex-col gap-7 mt-8"
         onSubmit={handleSubmit}
         >
           <label className="text-black-500 font-semibold">

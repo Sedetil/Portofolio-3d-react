@@ -1,4 +1,4 @@
-import profile from "../assets/images/foto.jpeg";
+import profile from "../assets/images/foto.webp";
 import {
   VerticalTimeline,
   VerticalTimelineElement,
@@ -7,6 +7,7 @@ import "react-vertical-timeline-component/style.min.css";
 
 import { skills, experiences } from "../constants";
 import CTA from "../components/CTA";
+import SocialLinks from "../components/SocialLinks";
 
 const About = () => {
   return (
@@ -31,6 +32,7 @@ const About = () => {
               through hands-on experience, and turning ideas into innovative
               digital solutions.
             </p>
+            <SocialLinks />
           </div>
         </div>
         <img

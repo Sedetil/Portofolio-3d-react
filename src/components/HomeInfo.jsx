@@ -16,26 +16,26 @@ const renderContent = {
     1: (
        <h1 className="sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5">Hi, I am <span className="font-semibold">Alwan</span>👋
        <br/>
-       A Software Engineer from Politeknik Negeri Lampung
+       A software developer and student at Politeknik Negeri Lampung
        </h1>
     ),
     2: (
        <InfoBox 
-         text="Worked with many companies and picked up many skills along the way"
+         text="I learn by building web, mobile, and desktop apps"
          link="/about"
          btnText="Learn more"
        />
     ),
     3: (
         <InfoBox 
-        text="Led multiple projects to succes over the years, Curios about the impact?"
+        text="From an optical shop inventory app to a game top-up store, see what I have built"
         link="/projects"
-        btnText="Visit my portofolio"
+        btnText="View my projects"
       />
     ),
     4: (
         <InfoBox 
-        text="Need a project done or looking for a dev? I'am just a few keystrokes away"
+        text="Need a project done or looking for a developer? I'm just a few keystrokes away"
         link="/contact"
         btnText="Let's talk"
       />

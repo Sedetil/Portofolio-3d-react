@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from "react";
 import Statistic from "../components/Statistic";
 import {
   BarChart,
@@ -21,70 +20,30 @@ const projectData = [
   { tahun: "2025", project: 3 },
 ];
 
-// Data pengalaman
+// Years of experience per field
 const experienceData = [
   { bidang: "Frontend", tahun: 2 },
   { bidang: "Backend", tahun: 1 },
   { bidang: "UI/UX", tahun: 1 },
 ];
 
-// // Data sertifikat (dari user)
-// const certificateData = [
-//   { jenis: "Belajar Dasar Pemrograman Web", jumlah: 1 },
-//   { jenis: "Belajar Fundamental Front-End Web Development", jumlah: 1 },
-//   {
-//     jenis: "Memulai Dasar Pemrograman untuk Menjadi Pengembang Software",
-//     jumlah: 1,
-//   },
-//   { jenis: "Belajar Dasar Pemrograman JavaScript", jumlah: 1 },
-//   { jenis: "Belajar Back-End Pemula dengan JavaScript", jumlah: 1 },
-//   {
-//     jenis: "Pengenalan ke Logika Pemrograman (Programming Logic 101)",
-//     jumlah: 1,
-//   },
-//   { jenis: "Belajar Membuat Front-End Web untuk Pemula", jumlah: 1 },
-//   { jenis: "Belajar Dasar Git dengan GitHub", jumlah: 1 },
-//   { jenis: "Dasar-dasar Laravel dan Pengembangan View", jumlah: 1 },
-//   {
-//     jenis: "Pengenalan Dasar Backend Developer, Git dan Version Control",
-//     jumlah: 1,
-//   },
-//   { jenis: "Persiapan Pengembangan Laravel", jumlah: 1 },
-//   { jenis: "Dasar dan Penggunaan Generatif AI", jumlah: 1 },
-// ];
-
 const StatisticPage = () => {
-  const [visitorCount, setVisitorCount] = useState(0);
-
-  useEffect(() => {
-    // Statistik pengunjung dengan localStorage
-    const key = "statistic_visitor_count";
-    let count = parseInt(localStorage.getItem(key) || "0", 10);
-    count += 1;
-    localStorage.setItem(key, count);
-    setVisitorCount(count);
-  }, []);
-
   return (
     <section className="max-container flex flex-col items-center justify-center min-h-[60vh] px-2 sm:px-4 md:px-8">
-      <h1 className="head-text mb-4 text-center">Statistik & Achievement</h1>
+      <h1 className="head-text mb-4 text-center">Statistics & Achievements</h1>
       <p className="text-slate-600 mb-2 text-center max-w-xl">
         Here is a brief summary of my achievements, experience and statistics in
         the world of software development and technology.
       </p>
-      <div className="text-xs text-slate-500 mb-6">
-        Jumlah Pengunjung Halaman Ini:{" "}
-        <span className="font-bold text-blue-700">{visitorCount}</span>
-      </div>
       <div className="w-full flex flex-col items-center">
         <div className="w-full max-w-2xl">
           <Statistic />
         </div>
 
-        {/* Grafik Project */}
+        {/* Projects per year */}
         <div className="w-full max-w-2xl mt-8 bg-white/80 rounded-xl shadow p-4 sm:p-6 mb-4">
           <h2 className="text-lg sm:text-xl font-semibold mb-2 text-center">
-            Jumlah Project per Tahun
+            Projects per Year
           </h2>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart
@@ -99,17 +58,17 @@ const StatisticPage = () => {
               <Bar
                 dataKey="project"
                 fill="#3b82f6"
-                name="Project"
+                name="Projects"
                 barSize={30}
               />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Pengalaman Pie Chart */}
+        {/* Experience pie chart */}
         <div className="w-full max-w-2xl mt-4 bg-white/80 rounded-xl shadow p-4 sm:p-6 mb-4">
           <h2 className="text-lg sm:text-xl font-semibold mb-2 text-center">
-            Pengalaman per Bidang
+            Years of Experience by Field
           </h2>
           <ResponsiveContainer width="100%" height={220}>
             <PieChart>
@@ -129,10 +88,10 @@ const StatisticPage = () => {
           </ResponsiveContainer>
         </div>
 
-        {/* Sertifikat Google Drive */}
+        {/* Certificates on Google Drive */}
         <div className="w-full max-w-5xl mt-4 bg-white/80 rounded-xl shadow p-4 sm:p-6 mb-12">
           <h2 className="text-lg sm:text-xl font-semibold mb-4 text-center">
-            Sertifikat Saya
+            My Certificates
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
@@ -160,7 +119,8 @@ const StatisticPage = () => {
                     width="100%"
                     height="100%"
                     allow="autoplay"
-                    title={`Sertifikat ${idx + 1}`}
+                    title={`Certificate ${idx + 1}`}
+                    loading="lazy"
                     style={{ width: "100%", height: "100%", border: "none" }}
                   ></iframe>
                 </div>

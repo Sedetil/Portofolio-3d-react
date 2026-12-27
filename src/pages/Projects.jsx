@@ -3,6 +3,7 @@ import { useRef, useEffect, useState } from "react";
 import { projects } from "../constants";
 import { arrow } from "../assets/icons";
 import CTA from "../components/CTA";
+import ProjectLinks from "../components/ProjectLinks";
 
 const Projects = () => {
   const ProjectCard = ({ project }) => {
@@ -47,31 +48,24 @@ const Projects = () => {
       <div className="lg:w-[400px] w-full">
         <div className="rounded-xl shadow-card bg-white overflow-hidden">
           <div className="w-full aspect-[16/10] bg-white relative">
-            {project.images ? (
-              <div
-                ref={scrollerRef}
-                className="w-full h-full overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth flex"
-              >
-                {project.images.map((src) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt={`${project.name} preview`}
-                    loading="lazy"
-                    className="min-w-full h-full object-cover snap-center"
-                  />
-                ))}
-              </div>
-            ) : (
-              <img
-                src={project.imageUrl}
-                alt={project.name}
-                loading="lazy"
-                className="w-full h-full object-contain"
-              />
-            )}
+            <div
+              ref={scrollerRef}
+              className="w-full h-full overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth flex"
+            >
+              {project.images.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${project.name} preview`}
+                  loading="lazy"
+                  className={`min-w-full h-full snap-center ${
+                    project.images.length > 1 ? "object-cover" : "object-contain"
+                  }`}
+                />
+              ))}
+            </div>
 
-            {project.images && project.images.length > 1 && (
+            {project.images.length > 1 && (
               <>
                 {!atStart && (
                   <button
@@ -105,16 +99,16 @@ const Projects = () => {
               {project.name}
             </h4>
             <p className="mt-2 text-slate-500">{project.description}</p>
-            <div className="mt-4 flex items-center gap-2 font-poppins">
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-blue-600"
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-poppins">
+              <Link
+                to={`/projects/${project.slug}`}
+                className="flex items-center gap-2 font-semibold text-blue-600"
+                aria-label={`View details of ${project.name}`}
               >
-                Live Link
-              </a>
-              <img src={arrow} alt="arrow" className="w-4 h-4 object-contain" />
+                View details
+                <img src={arrow} alt="" className="w-4 h-4 object-contain" />
+              </Link>
+              <ProjectLinks project={project} />
             </div>
           </div>
         </div>
@@ -133,11 +127,8 @@ const Projects = () => {
 
       <div className="mt-5 flex flex-col gap-3 text-slate-500">
         <p>
-          I've embarked on numerous projects throughout the years, but these are
-          the ones I hold closest to my heart. Many of them are open-source, so
-          if you come across something that piques your interest, feel free to
-          explore the codebase and contribute your ideas for further
-          enhancements. Your collaboration is highly valued!
+          Web, mobile, and desktop apps I have worked on. Open a project to see
+          my role, the technology behind it, and what it does.
         </p>
       </div>
 

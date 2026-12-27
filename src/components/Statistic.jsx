@@ -9,17 +9,17 @@ import {
 const stats = [
   {
     icon: <FaFolderOpen className="text-3xl text-blue-500" />,
-    label: "Project",
+    label: "Projects",
     value: "10+",
   },
   {
     icon: <FaBriefcase className="text-3xl text-green-500" />,
-    label: "Tahun Pengalaman",
+    label: "Years of Experience",
     value: "3",
   },
   {
     icon: <FaCertificate className="text-3xl text-yellow-500" />,
-    label: "Sertifikat",
+    label: "Certificates",
     value: "16",
   },
 ];

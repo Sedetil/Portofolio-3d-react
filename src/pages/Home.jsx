@@ -8,25 +8,28 @@ import Bird from "../models/Bird";
 import Plane from "../models/Plane";
 import Homeinfo from "../components/HomeInfo";
 
-import sakura from "../assets/sakura.mp3";
+import sakura from "../assets/sakura.m4a";
 import { soundoff, soundon } from "../assets/icons";
 
 const Home = () => {
-  const audioRef = useRef(new Audio(sakura));
-  audioRef.current.volume = 0.4;
-  audioRef.current.loop = true;
+  const audioRef = useRef(null);
   const [isRotating, setIsRotating] = useState(false);
   const [currentStage, setCurrentStage] = useState(1);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
 
   useEffect(() => {
-    if (isPlayingMusic) {
-      audioRef.current.play();
-    }
+    if (!isPlayingMusic) return;
 
-    return () => {
-      audioRef.current.pause();
-    };
+    // Created on first play so the music is only downloaded when requested
+    if (!audioRef.current) {
+      audioRef.current = new Audio(sakura);
+      audioRef.current.volume = 0.4;
+      audioRef.current.loop = true;
+    }
+    const audio = audioRef.current;
+    audio.play();
+
+    return () => audio.pause();
   }, [isPlayingMusic]);
 
   const adjustIslandForScreenSize = () => {

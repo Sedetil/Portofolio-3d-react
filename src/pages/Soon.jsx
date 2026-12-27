@@ -11,19 +11,19 @@ const Soon = () => {
       </h1>
 
       <p className="mt-4 text-slate-600 max-w-xl">
-        Halaman ini sedang dalam proses pengembangan. Live demo akan segera tersedia.
+        This page is still in development. A live demo will be available soon.
       </p>
 
       <div className="mt-8 w-full max-w-xl glassmorphism p-6">
         <div className="text-slate-700">
-          Sementara menunggu, kamu bisa jelajahi halaman lain.
+          In the meantime, feel free to explore the other pages.
         </div>
         <div className="mt-6 flex items-center justify-center gap-3">
           <Link to="/projects" className="btn">
-            Lihat Projects
+            View projects
           </Link>
           <Link to="/about" className="btn">
-            Tentang Saya
+            About me
           </Link>
         </div>
       </div>
