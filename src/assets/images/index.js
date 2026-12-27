@@ -1,7 +1,5 @@
 import polinela from "./polinela.png";
 import smk from "./smk.png";
-import sd from "./sd.png";
-import smp from "./smp.png";
 import logo from "./logo.svg";
 import barokahOptik from "./barokah-optik.webp";
 import taskMaster from "./task-master.webp";
@@ -15,8 +13,6 @@ import wanzzstore from "./wanzzstore.webp"
 export {
   polinela,
   smk,
-  sd,
-  smp,
   logo,
   barokahOptik,
   taskMaster,

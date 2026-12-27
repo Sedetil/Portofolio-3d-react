@@ -5,7 +5,7 @@ import {
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 
-import { skills, experiences } from "../constants";
+import { skillGroups, experiences } from "../constants";
 import CTA from "../components/CTA";
 import SocialLinks from "../components/SocialLinks";
 
@@ -27,10 +27,10 @@ const About = () => {
           />
           <div className="mt-5 flex flex-col gap-3 text-slate-500">
             <p>
-              A student at Politeknik Negeri Lampung with a strong passion for
-              software development. I enjoy building applications, learning
-              through hands-on experience, and turning ideas into innovative
-              digital solutions.
+              I build web, mobile, and desktop apps with React, Laravel, and
+              Flutter. My work includes an inventory app used by an optical shop
+              and a company website built with a team for PT Fortis Fortuna
+              Adiyat. I&apos;m currently studying at Politeknik Negeri Lampung.
             </p>
             <SocialLinks />
           </div>
@@ -45,17 +45,31 @@ const About = () => {
       <div className="py-10 flex flex-col">
         <h3 className="subhead-text">My Skills</h3>
 
-        <div className="mt-16 flex flex-wrap gap-12">
-          {skills.map((skill, index) => (
-            <div key={`skill-${index}`} className="block-container w-20 h-20">
-              <div className="btn-back rounded-xl" />
-              <div className="btn-front rounded-xl flex justify-center items-center">
-                <img
-                  src={skill.imageUrl}
-                  alt={skill.name}
-                  className="w-1/2 h-1/2 object-contain"
-                />
-              </div>
+        <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <h4 className="font-poppins font-semibold text-lg">
+                {group.title}
+              </h4>
+              <ul className="mt-6 grid grid-cols-4 gap-x-4 gap-y-6">
+                {group.skills.map((skill) => (
+                  <li key={skill.name} className="flex flex-col items-center">
+                    <div className="block-container w-14 h-14">
+                      <div className="btn-back rounded-xl" />
+                      <div className="btn-front rounded-xl flex justify-center items-center">
+                        <img
+                          src={skill.imageUrl}
+                          alt=""
+                          className="w-1/2 h-1/2 object-contain"
+                        />
+                      </div>
+                    </div>
+                    <span className="mt-3 text-center text-xs sm:text-sm text-slate-600">
+                      {skill.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -63,14 +77,6 @@ const About = () => {
 
       <div className="py-16">
         <h3 className="subhead-text">Education</h3>
-        <div className="mt-5 flex flex-col gap-3 text-slate-500">
-          <p>
-            I've studied at several educational institutions developing strong
-            academic foundations and practical skills along the way. Here's my
-            education journey:
-          </p>
-        </div>
-
         <div className="mt-12 flex">
           <VerticalTimeline>
             {experiences.map((experience, index) => (

@@ -1,6 +1,4 @@
 import {
-  sd,
-  smp,
   smk,
   polinela,
   barokahOptik,
@@ -32,114 +30,57 @@ import {
   python,
 } from "../assets/icons";
 
-export const skills = [
+export const skillGroups = [
   {
-    imageUrl: css,
-    name: "CSS",
-    type: "Frontend",
+    title: "Frontend",
+    skills: [
+      { name: "React", imageUrl: react },
+      { name: "JavaScript", imageUrl: javascript },
+      { name: "Tailwind CSS", imageUrl: tailwindcss },
+      { name: "HTML", imageUrl: html },
+      { name: "CSS", imageUrl: css },
+      { name: "Motion", imageUrl: motion },
+    ],
   },
   {
-    imageUrl: express,
-    name: "Express",
-    type: "Backend",
+    title: "Backend",
+    skills: [
+      { name: "Laravel", imageUrl: laravel },
+      { name: "Node.js", imageUrl: nodejs },
+      { name: "Express", imageUrl: express },
+      { name: "Python", imageUrl: python },
+    ],
   },
   {
-    imageUrl: git,
-    name: "Git",
-    type: "Version Control",
+    title: "Mobile",
+    skills: [
+      { name: "Flutter", imageUrl: flutter },
+      { name: "Java", imageUrl: java },
+    ],
   },
   {
-    imageUrl: github,
-    name: "GitHub",
-    type: "Version Control",
-  },
-  {
-    imageUrl: html,
-    name: "HTML",
-    type: "Frontend",
-  },
-  {
-    imageUrl: javascript,
-    name: "JavaScript",
-    type: "Frontend",
-  },
-  {
-    imageUrl: flutter,
-    name: "Flutter",
-    type: "Mobile Development",
-  },
-  {
-    imageUrl: motion,
-    name: "Motion",
-    type: "Animation",
-  },
-  {
-    imageUrl: laravel,
-    name: "Laravel",
-    type: "Backend",
-  },
-  {
-    imageUrl: figma,
-    name: "Figma",
-    type: "Design",
-  },
-  {
-    imageUrl: nodejs,
-    name: "Node.js",
-    type: "Backend",
-  },
-  {
-    imageUrl: react,
-    name: "React",
-    type: "Frontend",
-  },
-  {
-    imageUrl: java,
-    name: "Java",
-    type: "Mobile Development",
-  },
-  {
-    imageUrl: wordpress,
-    name: "Wordpress",
-    type: "Frontend",
-  },
-  {
-    imageUrl: tailwindcss,
-    name: "Tailwind CSS",
-    type: "Frontend",
-  },
-  {
-    imageUrl: python,
-    name: "Python",
-    type: "Backend",
+    title: "Tools",
+    skills: [
+      { name: "Git", imageUrl: git },
+      { name: "GitHub", imageUrl: github },
+      { name: "Figma", imageUrl: figma },
+      { name: "WordPress", imageUrl: wordpress },
+    ],
   },
 ];
 
 export const experiences = [
   {
-    title: "SDN 14 Padang Cermin",
-    company_name: "Sekolah Dasar Negeri 14 Padang Cermin",
-    icon: sd,
-    iconBg: "#accbe1",
-    date: "2013 - 2019",
+    title: "Politeknik Negeri Lampung",
+    company_name: "Polinela",
+    icon: polinela,
+    iconBg: "#a2d2ff",
+    date: "2025 - Present",
     points: [
-      "Learned the foundations of mathematics, Indonesian, science, and social studies.",
-      "Joined extracurricular activities such as Scouts and classroom cleanliness competitions.",
-      "Developed communication and teamwork skills through group activities.",
-      "Completed elementary school with good results and discipline.",
-    ],
-  },
-  {
-    title: "SMP Muhammadiyah Ahmad Dahlan Metro",
-    company_name: "SMP Mu Ahmad Dahlan Metro",
-    icon: smp,
-    iconBg: "#accbe1",
-    date: "2019 - 2022",
-    points: [
-      "Studied core subjects such as mathematics, English, science, and information technology.",
-      "Active in IPM (the Muhammadiyah student association) and the Hizbul Wathan scouting program.",
-      "Developed basic technology and computer skills.",
-      "Completed junior high school with discipline and good results.",
+      "Taking lectures and labs on the basics of programming, networking, and information systems.",
+      "Studying logic, algorithms, and simple application development.",
+      "Adapting to academic life and learning to work in a team through group projects.",
+      "Growing my interest in web development and digital technology through campus organizations and training.",
     ],
   },
   {
@@ -153,19 +94,6 @@ export const experiences = [
       "Built website and application projects as part of vocational training.",
       "Took part in industry activities and IT training to deepen technical skills.",
       "Active in student organizations and technology competitions, building soft skills and teamwork.",
-    ],
-  },
-  {
-    title: "Politeknik Negeri Lampung",
-    company_name: "Polinela",
-    icon: polinela,
-    iconBg: "#a2d2ff",
-    date: "2025 - Present",
-    points: [
-      "Taking lectures and labs on the basics of programming, networking, and information systems.",
-      "Studying logic, algorithms, and simple application development.",
-      "Adapting to academic life and learning to work in a team through group projects.",
-      "Growing my interest in web development and digital technology through campus organizations and training.",
     ],
   },
 ];
