@@ -4,15 +4,24 @@ import Homeinfo from "../components/HomeInfo";
 
 import sakura from "../assets/sakura.m4a";
 import { soundoff, soundon } from "../assets/icons";
+import islandStatic from "../assets/images/island-static.webp";
+import { canRender3D } from "../utils/canRender3D";
 
 // three.js and the 3D models load separately so the intro shows right away
 const HomeScene = lazy(() => import("../components/HomeScene"));
 
 const Home = () => {
   const audioRef = useRef(null);
+  const [show3D, setShow3D] = useState(null);
   const [isRotating, setIsRotating] = useState(false);
   const [currentStage, setCurrentStage] = useState(1);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+
+  // The GPU check is slow enough to delay the intro, so it waits for first paint
+  useEffect(() => {
+    const timer = setTimeout(() => setShow3D(canRender3D()), 50);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!isPlayingMusic) return;
@@ -35,13 +44,23 @@ const Home = () => {
         {currentStage && <Homeinfo currentStage={currentStage} />}
       </div>
 
-      <Suspense fallback={<PageLoader />}>
-        <HomeScene
-          isRotating={isRotating}
-          setIsRotating={setIsRotating}
-          setCurrentStage={setCurrentStage}
+      {show3D === null && <PageLoader />}
+      {show3D === true && (
+        <Suspense fallback={<PageLoader />}>
+          <HomeScene
+            isRotating={isRotating}
+            setIsRotating={setIsRotating}
+            setCurrentStage={setCurrentStage}
+          />
+        </Suspense>
+      )}
+      {show3D === false && (
+        <img
+          src={islandStatic}
+          alt="A floating island with a cottage, trees, and a small plane"
+          className="w-full h-screen object-cover"
         />
-      </Suspense>
+      )}
 
       <div className="absolute bottom-2 left-2">
         <img

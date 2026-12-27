@@ -1,4 +1,5 @@
 import Statistic from "../components/Statistic";
+import Certificates from "../components/Certificates";
 import {
   BarChart,
   Bar,
@@ -88,45 +89,12 @@ const StatisticPage = () => {
           </ResponsiveContainer>
         </div>
 
-        {/* Certificates on Google Drive */}
+        {/* Certificates */}
         <div className="w-full max-w-5xl mt-4 bg-white/80 rounded-xl shadow p-4 sm:p-6 mb-12">
           <h2 className="text-lg sm:text-xl font-semibold mb-4 text-center">
             My Certificates
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              "https://drive.google.com/file/d/18XFLGmNTHfHjHzRUK-Lq-mj2RaZUGM67/preview",
-              "https://drive.google.com/file/d/1wk6QG6gMdyRFr3innEQFR5JQrD3dbnJQ/preview",
-              "https://drive.google.com/file/d/1BHxP70j_uFT9683GTKGf5Te0n7GpaK4w/preview",
-              "https://drive.google.com/file/d/1RWX6S1kMvluYTu3yzQik-ulitAwIyqmN/preview",
-              "https://drive.google.com/file/d/1p6iHJ9HTnup1_uJNGRmwZ12KEuK2sq0d/preview",
-              "https://drive.google.com/file/d/1_gXxa3_MTJKf9rKe4EMzBszQoawejMNU/preview",
-              "https://drive.google.com/file/d/1pU2G6ARxE8d-Gq31KrPyJKx8i0cZeza1/preview",
-              "https://drive.google.com/file/d/1hdhNe0vjAQUBUb7doWXktU3fzMIrBCvk/preview",
-              "https://drive.google.com/file/d/12Utvqh477w6ZTm7xj84Wpft49BaskM37/preview",
-              "https://drive.google.com/file/d/1BNyZpYFmhCYt49eQ4HQ5A1JsOL2DCacL/preview",
-              "https://drive.google.com/file/d/11cM8WW68tzk0Xu8Akf-w4HJxdDtIL06y/preview",
-              "https://drive.google.com/file/d/1M40j6-vf80fSxiDNBH7RrzsRsOwsEALI/preview",
-              "https://drive.google.com/file/d/17Kae4kkLSZ_z9Q_IAVM9Y3Kdt_l-WL4o/preview",
-              "https://drive.google.com/file/d/1_EjV5lG23hJfQvgi-D3CzFeKNk5vdnsO/preview",
-              "https://drive.google.com/file/d/1M5gzQijCbqvzii-_khNc2n4_ob2Tf50s/preview",
-              "https://drive.google.com/file/d/1xhUekPXX-UyaVWEjCoqCfac-4vN6mvCA/preview"
-            ].map((src, idx) => (
-              <div key={src} className="flex flex-col items-center w-full">
-                <div className="w-full max-w-[320px] aspect-[16/11] rounded-lg overflow-hidden shadow border border-slate-200 bg-white">
-                  <iframe
-                    src={src}
-                    width="100%"
-                    height="100%"
-                    allow="autoplay"
-                    title={`Certificate ${idx + 1}`}
-                    loading="lazy"
-                    style={{ width: "100%", height: "100%", border: "none" }}
-                  ></iframe>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Certificates />
         </div>
       </div>
     </section>

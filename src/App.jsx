@@ -16,17 +16,19 @@ const App = () => (
   <Router>
     <Navbar />
     <ScrollToTop />
-    <Suspense fallback={<PageLoader />}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route path="/statistic" element={<Statistic />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/soon" element={<Soon />} />
-      </Routes>
-    </Suspense>
+    <main>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/statistic" element={<Statistic />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/soon" element={<Soon />} />
+        </Routes>
+      </Suspense>
+    </main>
   </Router>
 );
 

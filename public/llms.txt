@@ -1,0 +1,18 @@
+# Alwan
+
+> Portfolio of Alwan, a developer and student at Politeknik Negeri Lampung who builds web, mobile, and desktop apps with React, Laravel, and Flutter.
+
+## Projects
+
+- [Barokah Optik](https://alwan3d-portofolio.vercel.app/projects/barokah-optik): A Flutter desktop app for managing an optical shop's eyewear inventory, including stock and reports.
+- [Task Master](https://alwan3d-portofolio.vercel.app/projects/task-master): A to-do list website built with Laravel 11 that helps people manage their daily tasks.
+- [PT Fortis Fortuna Adiyat](https://alwan3d-portofolio.vercel.app/projects/pt-fortis-fortuna-adiyat): A responsive WordPress company profile website presenting the company, its services, and its contact details.
+- [Egg Master](https://alwan3d-portofolio.vercel.app/projects/egg-master): A mobile app for buying eggs, built with Flutter and a Laravel backend.
+- [AniWanTV](https://alwan3d-portofolio.vercel.app/projects/aniwantv): A responsive website for streaming anime and reading comics, built with React and TypeScript.
+- [Wanzzstore](https://alwan3d-portofolio.vercel.app/projects/wanzzstore): A game top-up and digital voucher website built with Laravel 8, with automated transactions.
+
+## Pages
+
+- [About](https://alwan3d-portofolio.vercel.app/about): Skills and education
+- [Statistics](https://alwan3d-portofolio.vercel.app/statistic): Certificates and project statistics
+- [Contact](https://alwan3d-portofolio.vercel.app/contact): Contact form

@@ -59,6 +59,7 @@ const HomeScene = ({ isRotating, setIsRotating, setCurrentStage }) => {
         isRotating ? "cursor-grabbing" : "cursor-grab"
       }`}
       camera={{ near: 0.1, for: 1000 }}
+      dpr={[1, 1.5]}
     >
       <directionalLight position={[1, 1, 1]} intensity={2} />
       <ambientLight intensity={0.5} />
