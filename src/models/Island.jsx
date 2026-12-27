@@ -21,60 +21,10 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
 
   const lastX = useRef(0);
   const rotationSpeed = useRef(0);
+  const activePointer = useRef(null);
+  const viewportWidth = useRef(viewport.width);
+  viewportWidth.current = viewport.width;
   const dampingFactor = 0.95;
-
-  const handlePointerDown = (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-    setIsRotating(true);
-
-    const clientX = e.touches 
-    ? e.touches[0].clientX 
-    : e.clientX;
-
-    lastX.current = clientX;
-  }
-
-  const handlePointerUp = (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-    setIsRotating(false);
-  }
-
-  const handlePointerMove = (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-
-    if(isRotating) {
-      const clientX = e.touches 
-    ? e.touches[0].clientX 
-    : e.clientX;
-
-    const delta = (clientX - lastX.current) / viewport.width;
-
-    islandRef.current.rotation.y += delta * 0.01 * Math.PI;
-    lastX.current = clientX;
-    rotationSpeed.current = delta * 0.01 * Math.PI;
-    }
-  }
-
-  const handleKeyDown = (e) => {
-    if(e.key === 'ArrowLeft') {
-      if(!isRotating) setIsRotating(true);
-      islandRef.current.rotation.y += 0.01 * Math.PI;
-      rotationSpeed.current = 0.0125;
-    } else if(e.key === 'ArrowRight') {
-      if(!isRotating) setIsRotating(true);
-      islandRef.current.rotation.y += 0.01 * Math.PI;
-      rotationSpeed.current = -0.0125;
-    }
-  }
-
-  const handleKeyUp = (e) => {
-    if(e.key === 'ArrowLeft' || e.key ==='ArrowRight') {
-      setIsRotating(false);
-    }
-  }
 
   useFrame(() => {
     if(!isRotating) {
@@ -113,20 +63,68 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
 
   useEffect(() => {
     const canvas = gl.domElement;
+
+    const handlePointerDown = (e) => {
+      // Follow one finger only
+      if (activePointer.current !== null) return;
+
+      e.preventDefault();
+      activePointer.current = e.pointerId;
+      // Keep receiving moves when the finger slides over the navbar or info box
+      canvas.setPointerCapture(e.pointerId);
+      lastX.current = e.clientX;
+      rotationSpeed.current = 0;
+      setIsRotating(true);
+    };
+
+    const handlePointerMove = (e) => {
+      if (e.pointerId !== activePointer.current) return;
+
+      const delta = (e.clientX - lastX.current) / viewportWidth.current;
+      lastX.current = e.clientX;
+      islandRef.current.rotation.y += delta * 0.01 * Math.PI;
+      rotationSpeed.current = delta * 0.01 * Math.PI;
+    };
+
+    // Also runs on pointercancel, when the browser or system interrupts a touch
+    const handlePointerEnd = (e) => {
+      if (e.pointerId !== activePointer.current) return;
+
+      activePointer.current = null;
+      setIsRotating(false);
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+      const direction = e.key === 'ArrowLeft' ? 1 : -1;
+      setIsRotating(true);
+      islandRef.current.rotation.y += direction * 0.01 * Math.PI;
+      rotationSpeed.current = direction * 0.0125;
+    };
+
+    const handleKeyUp = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        setIsRotating(false);
+      }
+    };
+
     canvas.addEventListener('pointerdown', handlePointerDown);
-    canvas.addEventListener('pointerup', handlePointerUp);
     canvas.addEventListener('pointermove', handlePointerMove);
+    canvas.addEventListener('pointerup', handlePointerEnd);
+    canvas.addEventListener('pointercancel', handlePointerEnd);
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('keyup', handleKeyUp);
 
     return () => {
       canvas.removeEventListener('pointerdown', handlePointerDown);
-      canvas.removeEventListener('pointerup', handlePointerUp);
       canvas.removeEventListener('pointermove', handlePointerMove);
+      canvas.removeEventListener('pointerup', handlePointerEnd);
+      canvas.removeEventListener('pointercancel', handlePointerEnd);
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('keyup', handleKeyUp);
-    }
-  }, [gl, handlePointerDown, handlePointerUp, handlePointerMove])
+    };
+  }, [gl, setIsRotating]);
 
   return (
     <a.group ref={islandRef} {...props}>

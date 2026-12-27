@@ -55,7 +55,7 @@ const HomeScene = ({ isRotating, setIsRotating, setCurrentStage }) => {
 
   return (
     <Canvas
-      className={`w-full h-screen bg-transparent ${
+      className={`w-full h-screen bg-transparent touch-none select-none ${
         isRotating ? "cursor-grabbing" : "cursor-grab"
       }`}
       camera={{ near: 0.1, for: 1000 }}
